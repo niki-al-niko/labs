@@ -774,15 +774,12 @@ body.is-mobile .projects-grid {
     grid-template-columns: 1fr;
 }
 
-body.is-mobile header,
-@media (max-width: 767px) {
-    header {
+body.is-mobile header {
         position: sticky;
         top: 0;
         z-index: 1000;
         transition: transform 0.3s ease-in-out;
     }
-}
 
 body.is-mobile header.header-hidden {
     transform: translateY(-100%);
