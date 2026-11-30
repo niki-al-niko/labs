@@ -45,6 +45,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 document.body.classList.add('is-mobile');
             } else {
                 document.body.classList.remove('is-mobile');
+                const header = document.querySelector('header');
+                if (header) header.classList.remove('header-hidden');
             }
         });
     });
@@ -63,6 +65,9 @@ document.addEventListener('DOMContentLoaded', () => {
             const desktopBtn = document.querySelector('[data-view="desktop"]');
             if (desktopBtn) desktopBtn.classList.add('active');
             if (mobileBtn) mobileBtn.classList.remove('active');
+            
+            const header = document.querySelector('header');
+            if (header) header.classList.remove('header-hidden');
         }
     }
 
@@ -76,4 +81,28 @@ document.addEventListener('DOMContentLoaded', () => {
             link.classList.add('active');
         });
     });
+
+    const header = document.querySelector('header');
+    let lastScrollTop = 0;
+
+    window.addEventListener('scroll', () => {
+        if (!header) return;
+
+        const isMobileMode = document.body.classList.contains('is-mobile') || window.innerWidth < 768;
+        if (!isMobileMode) {
+            header.classList.remove('header-hidden');
+            return;
+        }
+
+        const currentScroll = window.pageYOffset || document.documentElement.scrollTop;
+
+        if (currentScroll > lastScrollTop && currentScroll > header.offsetHeight) {
+            header.classList.add('header-hidden');
+        } else if (currentScroll < lastScrollTop) {
+            
+            header.classList.remove('header-hidden');
+        }
+
+        lastScrollTop = currentScroll <= 0 ? 0 : currentScroll;
+    }, { passive: true });
 });
