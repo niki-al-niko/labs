@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ScienceNews — Главное из мира науки сегодня</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-light">
+
+    <header class="sticky-top shadow-sm">
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark py-3">
+            <div class="container">
+                <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+                    <span class="fs-2 1h-1">⚛️</span>
+                    <span class="d-flex flex-column">
+                        <span class="fw-bold fs-4 text-info lh-1">ScienceNews</span>
+                        <small class="text-secondary" style="font-size: 0.75rem;">Мир науки</small>
+                    </span>
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Переключить навигацию">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="mainNavbar">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-4 gap-1">
+                        <li class="nav-item"><a class="nav-link active" href="#">Главная</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#news-astronomy">Астрономия</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#news-physics">Физика</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#news-biology">Биология</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#news-chemistry">Химия</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#news-medicine">Медицина</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#news-ecology">Экология</a></li>
+                    </ul>
+
+                    <div class="d-flex flex-column flex-lg-row gap-2 align-items-lg-center">
+                        <form class="d-flex" role="search">
+                            <div class="input-group input-group-sm">
+                                <input class="form-control" type="search" placeholder="Поиск новостей..." aria-label="Поиск">
+                                <button class="btn btn-outline-info" type="submit">Найти</button>
+                            </div>
+                        </form>
+                        <button type="button" class="btn btn-primary btn-sm px-3" data-bs-toggle="modal" data-bs-target="#subscribeModal">
+                            Подписаться
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container my-4">
+
+        <section id="news-astronomy" class="mb-5">
+            <div id="heroCarousel" class="carousel slide shadow rounded-4 overflow-hidden bg-white" data-bs-ride="carousel">
+                <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Слайд 1"></button>
+                    <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="Слайд 2"></button>
+                </div>
+
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <div class="row g-0 align-items-center">
+                            <div class="col-lg-6 position-relative">
+                                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRlatO-5cPaaYiHqmA_jkhcIJAXuCsV9rPOWHRsm1rrpA&s=10" class="d-block w-100 hero-img" alt="Телескоп Джеймса Уэбба">
+                                <span class="badge bg-danger position-absolute top-0 start-0 m-3 fs-6">Главная новость</span>
+                            </div>
+                            <div class="col-lg-6 p-4 p-lg-5">
+                                <div class="d-flex align-items-center gap-2 mb-2">
+                                    <span class="badge bg-primary">Астрономия</span>
+                                    <small class="text-muted">17 ноября 2026</small>
+                                </div>
+                                <h2 class="fw-bold mb-3">Телескоп Джеймса Уэбба обнаружил новую экзопланету с признаками жизни</h2>
+                                <p class="text-secondary mb-4">
+                                    Астрономы выявили в атмосфере далёкой планеты водяной пар и метан — возможные биосигнатуры. Открытие может изменить представление о распространённости жизни во Вселенной.
+                                </p>
+                                <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#articleModal">
+                                    Читать полностью →
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="carousel-item">
+                        <div class="row g-0 align-items-center">
+                            <div class="col-lg-6 position-relative">
+                                <img src="https://naukatv.ru/upload/images/original/57/57afbca372f85558ca17aa70b8a7888a74441aea.jpg" class="d-block w-100 hero-img" alt="Космос">
+                                <span class="badge bg-warning text-dark position-absolute top-0 start-0 m-3 fs-6">Выбор редакции</span>
+                            </div>
+                            <div class="col-lg-6 p-4 p-lg-5">
+                                <div class="d-flex align-items-center gap-2 mb-2">
+                                    <span class="badge bg-info text-dark">Космос</span>
+                                    <small class="text-muted">16 ноября 2026</small>
+                                </div>
+                                <h2 class="fw-bold mb-3">Карта тёмной материи Вселенной обновлена с рекордной точностью</h2>
+                                <p class="text-secondary mb-4">
+                                    Международная коллаборация астрофизиков проанализировала искажения света от миллионов далёких галактик и уточнила модель расширения космоса.
+                                </p>
+                                <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#articleModal">
+                                    Читать полностью →
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon bg-dark rounded-circle p-3" aria-hidden="true"></span>
+                    <span class="visually-hidden">Предыдущий</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+                    <span class="carousel-control-next-icon bg-dark rounded-circle p-3" aria-hidden="true"></span>
+                    <span class="visually-hidden">Следующий</span>
+                </button>
+            </div>
+        </section>
+
+        <div class="row g-4 mb-5">
+            
+            <section class="col-lg-8">
+                <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
+                    <h3 class="h4 fw-bold mb-0">Лента новостей</h3>
+                    <span class="text-muted small">Свежие публикации</span>
+                </div>
+
+                <div class="row row-cols-1 row-cols-md-2 g-4">
+                   
+                    <div class="col" id="news-biology">
+                        <article class="card h-100 shadow-sm border-0">
+                            <img src="https://hightech.fm/wp-content/uploads/2018/11/17346-768x381.jpg" class="card-img-top news-card-img" alt="Искусственный фотосинтез">
+                            <div class="card-body d-flex flex-column">
+                                <div class="mb-2">
+                                    <span class="badge bg-success">Биология</span>
+                                </div>
+                                <h4 class="card-title h5 fw-bold">Учёные создали искусственный фотосинтез</h4>
+                                <p class="card-text text-secondary small flex-grow-1">Новая технология позволяет преобразовывать солнечный свет в энергию с КПД 40%.</p>
+                                <div class="d-flex justify-content-between align-items-center text-muted small pt-2 border-top">
+                                    <span>Автор: А. Смирнов</span>
+                                    <span>16 ноя 2026 • 4 мин</span>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+
+                    <div class="col" id="news-physics">
+                        <article class="card h-100 shadow-sm border-0">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSQovkZFVdnFUliMMtryOsOnhZN_dUZ3U9bhxj2dG5wgrlTsTi600zFPZs&s=10" class="card-img-top news-card-img" alt="Квантовая физика">
+                            <div class="card-body d-flex flex-column">
+                                <div class="mb-2">
+                                    <span class="badge bg-primary">Физика</span>
+                                </div>
+                                <h4 class="card-title h5 fw-bold">Достигнут рекорд квантовой запутанности</h4>
+                                <p class="card-text text-secondary small flex-grow-1">Физики удержали запутанное состояние 1000 кубитов в течение 10 минут.</p>
+                                <div class="d-flex justify-content-between align-items-center text-muted small pt-2 border-top">
+                                    <span>Автор: Е. Волкова</span>
+                                    <span>15 ноя 2026 • 5 мин</span>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+
+                    <div class="col" id="news-medicine">
+                        <article class="card h-100 shadow-sm border-0">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQjRXKXnpkG0k0cT6-69V8sMhshVcpgvQkHNhex28WDdN-Fu4miWJLW9Hw&s=10" class="card-img-top news-card-img" alt="ДНК">
+                            <div class="card-body d-flex flex-column">
+                                <div class="mb-2">
+                                    <span class="badge bg-danger">Медицина</span>
+                                </div>
+                                <h4 class="card-title h5 fw-bold">Генная терапия победила редкое заболевание</h4>
+                                <p class="card-text text-secondary small flex-grow-1">Клинические испытания показали полное излечение у 95% пациентов.</p>
+                                <div class="d-flex justify-content-between align-items-center text-muted small pt-2 border-top">
+                                    <span>Автор: Д. Ковалёв</span>
+                                    <span>14 ноя 2026 • 6 мин</span>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+
+                    <div class="col" id="news-chemistry">
+                        <article class="card h-100 shadow-sm border-0">
+                            <img src="https://www.bruker.com/ru/products-and-solutions/superconductors/_jcr_content/root/contentpar/textimage_copy/image.coreimg.82.1280.jpeg/1661437628370/group2-2534.jpeg" class="card-img-top news-card-img" alt="Химия">
+                            <div class="card-body d-flex flex-column">
+                                <div class="mb-2">
+                                    <span class="badge bg-warning text-dark">Химия</span>
+                                </div>
+                                <h4 class="card-title h5 fw-bold">Открыт новый сверхпроводник при комнатной температуре</h4>
+                                <p class="card-text text-secondary small flex-grow-1">Материал проводит электричество без сопротивления при 20°C.</p>
+                                <div class="d-flex justify-content-between align-items-center text-muted small pt-2 border-top">
+                                    <span>Автор: М. Орлова</span>
+                                    <span>12 ноя 2026 • 7 мин</span>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+
+                    <div class="col" id="news-ecology">
+                        <article class="card h-100 shadow-sm border-0">
+                            <img src="https://www.computerra.ru/wp-content/uploads/2020/04/1-20.jpg" class="card-img-top news-card-img" alt="Экология">
+                            <div class="card-body d-flex flex-column">
+                                <div class="mb-2">
+                                    <span class="badge bg-info text-dark">Экология</span>
+                                </div>
+                                <h4 class="card-title h5 fw-bold">Обнаружен новый вид глубоководных организмов</h4>
+                                <p class="card-text text-secondary small flex-grow-1">Экспедиция в Марианскую впадину нашла 15 ранее неизвестных видов.</p>
+                                <div class="d-flex justify-content-between align-items-center text-muted small pt-2 border-top">
+                                    <span>Автор: И. Соколов</span>
+                                    <span>11 ноя 2026 • 4 мин</span>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+
+                <nav aria-label="Навигация по страницам" class="mt-4">
+                    <ul class="pagination justify-content-center">
+                        <li class="page-item disabled"><a class="page-link" href="#">Назад</a></li>
+                        <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                        <li class="page-item"><a class="page-link" href="#">2</a></li>
+                        <li class="page-item"><a class="page-link" href="#">3</a></li>
+                        <li class="page-item"><a class="page-link" href="#">Вперёд</a></li>
+                    </ul>
+                </nav>
+            </section>
+
+            <aside class="col-lg-4">
+                <div class="mb-4">
+                    <h3 class="h4 fw-bold mb-3 pb-2 border-bottom">Самое читаемое</h3>
+                    <div class="list-group shadow-sm">
+                        <a href="#" class="list-group-item list-group-item-action d-flex gap-3 py-3">
+                            <span class="badge bg-primary rounded-pill align-self-start fs-6">1</span>
+                            <div>
+                                <h6 class="mb-1 fw-semibold">Нейросеть научилась предсказывать землетрясения</h6>
+                                <small class="text-muted">17 ноября 2026 • 14:20</small>
+                            </div>
+                        </a>
+                        <a href="#" class="list-group-item list-group-item-action d-flex gap-3 py-3">
+                            <span class="badge bg-primary rounded-pill align-self-start fs-6">2</span>
+                            <div>
+                                <h6 class="mb-1 fw-semibold">Создан квантовый компьютер на 10000 кубитов</h6>
+                                <small class="text-muted">16 ноября 2026 • 18:05</small>
+                            </div>
+                        </a>
+                        <a href="#" class="list-group-item list-group-item-action d-flex gap-3 py-3">
+                            <span class="badge bg-primary rounded-pill align-self-start fs-6">3</span>
+                            <div>
+                                <h6 class="mb-1 fw-semibold">Учёные продлили жизнь мышей на 50%</h6>
+                                <small class="text-muted">15 ноября 2026 • 11:40</small>
+                            </div>
+                        </a>
+                        <a href="#" class="list-group-item list-group-item-action d-flex gap-3 py-3">
+                            <span class="badge bg-primary rounded-pill align-self-start fs-6">4</span>
+                            <div>
+                                <h6 class="mb-1 fw-semibold">Обнаружена вода на спутнике Юпитера Европе</h6>
+                                <small class="text-muted">14 ноября 2026 • 09:15</small>
+                            </div>
+                        </a>
+                        <a href="#" class="list-group-item list-group-item-action d-flex gap-3 py-3">
+                            <span class="badge bg-primary rounded-pill align-self-start fs-6">5</span>
+                            <div>
+                                <h6 class="mb-1 fw-semibold">Новый метод переработки пластика за 1 час</h6>
+                                <small class="text-muted">13 ноября 2026 • 16:50</small>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="card shadow-sm border-0">
+                    <div class="card-header bg-dark text-white fw-bold">
+                        Последние новости
+                    </div>
+                    <ul class="list-group list-group-flush small">
+                        <li class="list-group-item d-flex justify-content-between align-items-start">
+                            <span class="me-2">Запущен новый орбитальный телескоп для изучения экзопланет</span>
+                            <span class="badge bg-secondary">19:45</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-start">
+                            <span class="me-2">Биологи расшифровали геном древнего морского моллюска</span>
+                            <span class="badge bg-secondary">17:30</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-start">
+                            <span class="me-2">Представлен аккумулятор нового поколения с зарядкой за 3 минуты</span>
+                            <span class="badge bg-secondary">15:10</span>
+                        </li>
+                    </ul>
+                </div>
+            </aside>
+        </div>
+
+        <section class="mb-5">
+            <h3 class="h4 fw-bold mb-3 pb-2 border-bottom">Спецпроекты редакции</h3>
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+                <div class="col">
+                    <div class="card h-100 bg-dark text-white border-0 shadow-sm">
+                        <img src="https://www.computerra.ru/wp-content/uploads/2019/03/The-Space-Roar.jpg" class="card-img-top project-img" alt="Космос">
+                        <div class="card-body">
+                            <h5 class="card-title text-info">Тайны Вселенной</h5>
+                            <p class="card-text small text-light">Чёрные дыры, тёмная материя, мультивселенные</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card h-100 bg-dark text-white border-0 shadow-sm">
+                        <img src="https://static.mk.ru/upload/entities/2026/10/09/20/articles/detailPicture/85/e6/5f/a1/54726ff63a4a14030f5187af33ceffec.jpg" class="card-img-top project-img" alt="Биология">
+                        <div class="card-body">
+                            <h5 class="card-title text-info">Код жизни</h5>
+                            <p class="card-text small text-light">Генетика, эволюция, синтетическая биология</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card h-100 bg-dark text-white border-0 shadow-sm">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRErg1eAC1a5axH1roM_K4Bu8_P7GqXHugLisVPe_zf_VXv38btP9Lmz58&s=10" class="card-img-top project-img" alt="Квантовая физика">
+                        <div class="card-body">
+                            <h5 class="card-title text-info">Квантовый мир</h5>
+                            <p class="card-text small text-light">Запутанность, суперпозиция, квантовые компьютеры</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card h-100 bg-dark text-white border-0 shadow-sm">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTARftSoR8njURHNgv7Ujhpv9F7fsGLPL7ZDonPMt7kwWtC7kcUDwE-l3sA&s=10" class="card-img-top project-img" alt="Медицина">
+                        <div class="card-body">
+                            <h5 class="card-title text-info">Медицина будущего</h5>
+                            <p class="card-text small text-light">CRISPR, нанороботы, персонализированная терапия</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="bg-primary text-white rounded-4 p-4 p-md-5 text-center shadow mb-4">
+            <div class="row justify-content-center">
+                <div class="col-lg-7">
+                    <h3 class="fw-bold mb-2">Будьте в курсе научных открытий</h3>
+                    <p class="mb-4 text-white-50">Подпишитесь на нашу рассылку и получайте важные новости науки каждое утро</p>
+                    <form class="row g-2 justify-content-center" action="#">
+                        <div class="col-sm-8">
+                            <input type="email" class="form-control form-control-lg" placeholder="Ваш email" required aria-label="Ваш email">
+                        </div>
+                        <div class="col-sm-4 d-grid">
+                            <button type="submit" class="btn btn-dark btn-lg">Подписаться</button>
+                        </div>
+                    </form>
+                    <small class="d-block mt-3 text-white-50">Нажимая кнопку, вы соглашаетесь с условиями обработки данных</small>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-dark text-light pt-5 pb-4 mt-5">
+        <div class="container">
+            <div class="row gy-4 pb-4 border-bottom border-secondary">
+                <div class="col-md-4">
+                    <h4 class="text-info fw-bold">ScienceNews</h4>
+                    <p class="text-secondary small">Независимый научно-популярный портал. Освещаем главные открытия в астрономии, физике, биологии и медицине.</p>
+                </div>
+                <div class="col-md-4">
+                    <h6 class="fw-bold text-uppercase mb-3">О редакции</h6>
+                    <ul class="nav flex-column small">
+                        <li class="nav-item mb-1"><a href="#" class="nav-link p-0 text-secondary">О проекте</a></li>
+                        <li class="nav-item mb-1"><a href="#" class="nav-link p-0 text-secondary">Редакционная коллегия</a></li>
+                        <li class="nav-item mb-1"><a href="#" class="nav-link p-0 text-secondary">Реклама на портале</a></li>
+                        <li class="nav-item mb-1"><a href="#" class="nav-link p-0 text-secondary">Контакты</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h6 class="fw-bold text-uppercase mb-3">Мы в соцсетях</h6>
+                    <div class="d-flex flex-wrap gap-2">
+                        <a href="#" class="btn btn-outline-light btn-sm">ВКонтакте</a>
+                        <a href="#" class="btn btn-outline-light btn-sm">Telegram</a>
+                        <a href="#" class="btn btn-outline-light btn-sm">Дзен</a>
+                        <a href="#" class="btn btn-outline-light btn-sm">YouTube</a>
+                    </div>
+                </div>
+            </div>
+            <div class="d-flex flex-column flex-sm-row justify-content-between pt-3 small text-secondary">
+                <p class="mb-0">© 2026 ScienceNews. Все права защищены.</p>
+                <p class="mb-0">Политика конфиденциальности | Пользовательское соглашение</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="modal fade" id="subscribeModal" tabindex="-1" aria-labelledby="subscribeModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold" id="subscribeModalLabel">Подписка на дайджест ScienceNews</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="text-secondary small">Получайте подборку главных научных статей раз в неделю без спама.</p>
+                    <form>
+                        <div class="mb-3">
+                            <label for="modalEmail" class="form-label">Электронная почта</label>
+                            <input type="email" class="form-control" id="modalEmail" placeholder="name@example.com" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="modalTopic" class="form-label">Интересующая рубрика</label>
+                            <select class="form-select" id="modalTopic">
+                                <option selected>Все разделы науки</option>
+                                <option value="1">Астрономия и космос</option>
+                                <option value="2">Физика и технологии</option>
+                                <option value="3">Биология и медицина</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Оформить подписку</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="articleModal" tabindex="-1" aria-labelledby="articleModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold" id="articleModalLabel">Телескоп Джеймса Уэбба обнаружил новую экзопланету</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="https://rbk.ru" class="img-fluid rounded mb-3" alt="Телескоп">
+                    <p>Спектральный анализ атмосферы экзопланеты, расположенной в зоне обитаемости своей звезды на расстоянии 120 световых лет от Земли, подтвердил наличие молекул водяного пара, углекислого газа и метана.</p>
+                    <p>Учёные планируют провести серию дополнительных наблюдений в следующем квартале, чтобы исключить небиологическое происхождение обнаруженных газов.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Закрыть</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
