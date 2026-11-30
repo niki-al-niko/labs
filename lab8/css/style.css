@@ -1,0 +1,33 @@
+html {
+    scroll-behavior: smooth;
+}
+
+.hero-img {
+    height: 380px;
+    object-fit: cover;
+}
+
+.news-card-img {
+    height: 200px;
+    object-fit: cover;
+}
+
+.project-img {
+    height: 160px;
+    object-fit: cover;
+}
+
+.card {
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.12) !important;
+}
+
+@media (max-width: 767px) {
+    .hero-img {
+        height: 240px;
+    }
+}
