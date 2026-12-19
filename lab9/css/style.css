@@ -1,0 +1,336 @@
+:root {
+  --bg-page: #f1f8f3;
+  --bg-card: #ffffff;
+  --bg-soft: #e6f4ea;
+  --bg-bought: #ebf6ee;
+  --border: #cfe6d5;
+  --primary: #4c9a6a;
+  --primary-hover: #3d8257;
+  --text-main: #1f3326;
+  --text-muted: #587261;
+  --danger: #c65353;
+  --danger-bg: #fdeeee;
+  --shadow: 0 12px 30px rgba(45, 92, 62, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: linear-gradient(160deg, #f4fbf6 0%, #e5f3e9 100%);
+  color: var(--text-main);
+  padding: 24px 16px;
+}
+
+.app {
+  max-width: 780px;
+  margin: 0 auto;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 28px;
+  box-shadow: var(--shadow);
+}
+
+.app__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.app__title {
+  font-size: 1.65rem;
+  color: var(--text-main);
+}
+
+.app__subtitle {
+  margin-top: 4px;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+.app__date {
+  background: var(--bg-soft);
+  color: var(--primary-hover);
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.add-form__controls {
+  display: grid;
+  grid-template-columns: 1fr 210px auto;
+  gap: 10px;
+}
+
+.add-form__input,
+.add-form__select {
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #fbfefb;
+  color: var(--text-main);
+  font-size: 0.95rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.add-form__input:focus,
+.add-form__select:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(76, 154, 106, 0.18);
+}
+
+.add-form__input.is-error {
+  border-color: var(--danger);
+  background: var(--danger-bg);
+}
+
+.add-form__btn {
+  height: 44px;
+  padding: 0 18px;
+  border: none;
+  border-radius: 12px;
+  background: var(--primary);
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.add-form__btn:hover {
+  background: var(--primary-hover);
+}
+
+.add-form__btn:active {
+  transform: scale(0.98);
+}
+
+.feedback {
+  min-height: 22px;
+  margin-top: 8px;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.feedback.is-error {
+  color: var(--danger);
+  font-weight: 500;
+}
+
+.feedback.is-success {
+  color: var(--primary-hover);
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 18px;
+}
+
+.filter-btn {
+  padding: 8px 16px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: #f7fcf8;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.filter-btn:hover {
+  border-color: var(--primary);
+  color: var(--text-main);
+}
+
+.filter-btn.is-active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+}
+
+.shopping-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.shopping-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: #fcfffd;
+  transition: background-color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+  animation: fadeIn 0.22s ease;
+}
+
+.shopping-item.is-bought {
+  background: var(--bg-bought);
+  border-color: #b7dec3;
+}
+
+.shopping-item__left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  flex: 1;
+  cursor: pointer;
+}
+
+.shopping-item__checkbox {
+  width: 19px;
+  height: 19px;
+  accent-color: var(--primary);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.shopping-item__name {
+  font-size: 1rem;
+  font-weight: 500;
+  word-break: break-word;
+}
+
+.shopping-item.is-bought .shopping-item__name {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+.shopping-item__badge {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--bg-soft);
+  color: var(--primary-hover);
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.shopping-item__delete {
+  border: 1px solid #f0cfcf;
+  background: var(--danger-bg);
+  color: var(--danger);
+  border-radius: 10px;
+  padding: 6px 10px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.shopping-item__delete:hover {
+  background: var(--danger);
+  color: #ffffff;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 26px 16px;
+  border: 1px dashed var(--border);
+  border-radius: 14px;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.stats {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+
+.stats__row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.stat-card {
+  background: var(--bg-page);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 12px;
+  text-align: center;
+}
+
+.stat-card__label {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.stat-card__value {
+  display: block;
+  margin-top: 2px;
+  font-size: 1.2rem;
+  color: var(--text-main);
+}
+
+.progress-track {
+  width: 100%;
+  height: 10px;
+  background: var(--bg-soft);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #74c291 0%, #4c9a6a 100%);
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 680px) {
+  .app {
+    padding: 20px 16px;
+  }
+
+  .app__header {
+    flex-direction: column;
+  }
+
+  .add-form__controls {
+    grid-template-columns: 1fr;
+  }
+
+  .shopping-item {
+    flex-wrap: wrap;
+  }
+
+  .stats__row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
