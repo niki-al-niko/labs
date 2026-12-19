@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Эко-корзина</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <main class="top">
+        <header class="app_header">
+            <div>
+                <h1 class="app_title">Мой ПП-список продуктов</h1>
+                <p class="app_subtitle">Растительные и цельные продукты на каждый день</p>
+            </div>
+            <span class="app_date" id="currentDate"></span>
+        </header>
+
+        <form class="add-form" id="addForm" novalidate>
+            <div class="add-form__controls">
+                <input
+                    type="text"
+                    id="itemInput"
+                    class="add-form__input"
+                    placeholder="Что купить? Например: тофу, киноа, авокадо"
+                    autocomplete="off"
+                >
+                <select id="categorySelect" class="add-for,__select" aria-label="Категория продукта">
+                    <option value="Овощи и зелень">Овощи и зелень</option>
+                    <option value="Фрукты и ягоды">Фрукты и ягоды</option>
+                    <option value="Растительный белок">Растительный белок</option>
+                    <option value="Крупы и семена">Крупы и семена</option>
+                    <option value="Напитки и альтернативы">Напитки и альтернативы</option>
+                </select>
+                <button type="submit" class="add-form_btn">+ Добавить</button>
+            </div>
+            <p class="feedback" id="feedback" role="alert" aria-live="polite"></p>
+        </form>
+
+        <section class="filters" aria-label="Фильтр списка">
+            <button type="button" class="filter-btn is-active" data-filter="all">
+                Все (<span id="filterAllCount">0</span>)
+            </button>
+            <button type="button" class="filter-btn" data-filter="active">
+                Купить (<span id="filterActiveCount">0</span>)
+            </button>
+            <button type="button" class="filter-btn" data-filter="bought">
+                Куплено (<span id="filterBoughtCount">0</span>)
+            </button>
+    </section>
+    <ul class="shopping-list" id="shoppingList"></ul>
+    <p class="empty-state" id="emptyState" hidden>В этом списке нет продуктов</p>
+
+    <section class="stats" aria-label="Статистика покупок">
+      <div class="stats__row">
+        <div class="stat-card">
+          <span class="stat-card__label">Всего</span>
+          <strong class="stat-card__value" id="totalCount">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-card__label">Куплено</span>
+          <strong class="stat-card__value" id="boughtCount">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-card__label">Осталось</span>
+          <strong class="stat-card__value" id="remainingCount">0</strong>
+        </div>
+          <div class="stat-card">
+          <span class="stat-card__label">Выполнено</span>
+          <strong class="stat-card__value" id="progressPercent">0%</strong>
+        </div>
+      </div>
+      <div class="progress-track" aria-hidden="true">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </section>
+    </main>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
