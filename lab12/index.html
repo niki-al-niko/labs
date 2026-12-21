@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Планировщик учебного дня</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <main class="app">
+    <header>
+      <h1>📚 Планировщик <span>учебного дня</span></h1>
+      <p class="sub">Flask + PostgreSQL ⚡<span class="demo-tag" id="demo-tag" hidden>демо без сервера</span></p>
+    </header>
+
+    <section class="datebar">
+      <button class="btn round" id="prev" title="Предыдущий день">◀</button>
+      <input type="date" id="date">
+      <button class="btn round" id="next" title="Следующий день">▶</button>
+      <button class="btn today" id="today">Сегодня</button>
+    </section>
+
+    <section class="stats">
+      <div class="stat s1"><b id="st-total">0</b><span>всего</span></div>
+      <div class="stat s2"><b id="st-planned">0</b><span>впереди</span></div>
+      <div class="stat s3"><b id="st-done">0</b><span>сделано</span></div>
+    </section>
+    <div class="progress"><div id="bar"></div></div>
+
+    <section class="filters">
+      <button class="chip active" data-f="all">Все</button>
+      <button class="chip" data-f="planned">Запланировано</button>
+      <button class="chip" data-f="completed">Завершено</button>
+      <button class="btn add" id="add">＋ Занятие</button>
+    </section>
+
+    <section id="list" class="list"></section>
+  </main>
+
+  <div class="modal" id="modal">
+    <form class="card" id="form">
+      <h2 id="form-title">Новое занятие</h2>
+      <label>Название<input name="title" required maxlength="255"></label>
+      <div class="row">
+        <label>Предмет<select name="subject_id" required></select></label>
+        <label>Преподаватель<select name="teacher_id" required></select></label>
+      </div>
+      <div class="row">
+        <label>Тип
+          <select name="class_type"><option>Лекция</option><option>Практика</option><option>Лабораторная</option><option>Семинар</option><option>Экзамен</option></select>
+        </label>
+        <label>Аудитория<input name="room" maxlength="50"></label>
+      </div>
+      <label>Дата<input type="date" name="class_date" required></label>
+      <div class="row">
+        <label>Начало<input type="time" name="start_time" required></label>
+        <label>Конец<input type="time" name="end_time" required></label>
+      </div>
+      <label>Описание<textarea name="description" rows="2"></textarea></label>
+      <p class="error" id="form-error"></p>
+      <div class="row">
+        <button type="button" class="btn ghost" id="cancel">Отмена</button>
+        <button type="submit" class="btn add">Сохранить</button>
+      </div>
+    </form>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
