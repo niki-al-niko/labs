@@ -54,5 +54,3 @@ label input,label select,label textarea{margin-top:4px;font-weight:500}
 .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:30px;font-weight:800;transition:.3s;z-index:20}
 .toast.show{transform:translateX(-50%)}
 @media(max-width:520px){.row{grid-template-columns:1fr}.item{grid-template-columns:1fr}}
-.demo-tag{display:inline-block;margin-left:8px;border:2px solid var(--ink);border-radius:20px;padding:1px 10px;font-size:.75rem;font-weight:800;background:var(--green);color:var(--ink)}
-.demo-tag[hidden]{display:none}
