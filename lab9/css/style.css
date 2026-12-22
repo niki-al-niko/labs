@@ -396,3 +396,27 @@ body {
   .stat-card { column-gap: 6px; }
   .stat-card--progress { grid-column: 1 / -1; }
 }
+
+/* ===== Более яркая палитра ===== */
+:root { --primary: #00b35c; --primary-hover: #00964d; --bg-soft: #d9fbe8; --bg-bought: #e2fbec; --border: #c9ead9; --danger: #f0334b; --danger-bg: #ffe4e8; }
+body { background: linear-gradient(135deg, #c9f7dc 0%, #d6efff 50%, #f3e2ff 100%); background-attachment: fixed; }
+.app { border-top: 6px solid var(--primary); box-shadow: 0 16px 40px rgba(20,120,90,.18); }
+.app__logo { width: 30px; height: 30px; color: inherit; }
+.app__title { color: #00794a; }
+.app__date { background: #fff1c7; color: #8a5a00; }
+.add-form__btn { background: linear-gradient(90deg, #00b35c, #00a7a0); }
+.filter-btn { background: #eef1ff; color: #4338ca; }
+.filter-btn.is-active { background: linear-gradient(90deg, #00b35c, #00a7a0); color: #fff; }
+.badge--0 { background: #c9f7d5; color: #08692f; }
+.badge--1 { background: #ffd6e7; color: #a80f55; }
+.badge--2 { background: #ffe8b3; color: #854d00; }
+.badge--3 { background: #cfe8ff; color: #0755a6; }
+.badge--4 { background: #e6dbff; color: #5521c9; }
+.stat-card, .stat-card--progress { display: block; text-align: center; }
+.stat-card__value { font-size: 1.5rem; }
+.stat-card:nth-child(1) .stat-card__value { color: #2563eb; }
+.stat-card:nth-child(2) .stat-card__value { color: #00964d; }
+.stat-card:nth-child(3) .stat-card__value { color: #ea580c; }
+.stat-card:nth-child(4) .stat-card__value { color: #7c3aed; }
+.progress-track { margin-top: 6px; }
+.progress-fill { background: linear-gradient(90deg, #00c46a, #0ea5e9, #8b5cf6); }
