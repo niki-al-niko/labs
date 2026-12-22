@@ -113,6 +113,40 @@ function updateStats() {
   progressFill.style.width = `${percent}%`;
 }
 
+const CATEGORIES = [
+  ["Овощи и зелень", "🥬"],
+  ["Фрукты и ягоды", "🍓"],
+  ["Растительный белок", "🫘"],
+  ["Крупы и семена", "🌾"],
+  ["Напитки и альтернативы", "🥤"]
+];
+
+// Если в названии есть такое слово, берём более точную иконку
+const NAME_ICONS = [
+  ["тофу", "🧊"], ["шпинат", "🥬"], ["авокадо", "🥑"], ["банан", "🍌"],
+  ["яблок", "🍎"], ["морков", "🥕"], ["томат", "🍅"], ["помидор", "🍅"],
+  ["брокколи", "🥦"], ["молоко", "🥛"], ["орех", "🥜"], ["киноа", "🌾"]
+];
+
+const TRASH_ICON = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg>';
+
+const deleteDialog = document.querySelector("#deleteDialog");
+const deleteText = document.querySelector("#deleteText");
+let pendingDeleteId = null;
+
+function askDelete(item) {
+  pendingDeleteId = item.id;
+  deleteText.textContent = `«${item.name}» будет удалён из списка.`;
+  deleteDialog.returnValue = "";
+  deleteDialog.showModal();
+}
+
+deleteDialog.addEventListener("close", () => {
+  if (deleteDialog.returnValue === "delete") {
+    deleteItem(pendingDeleteId);
+  }
+});
+
 function createItemElement(item) {
   const li = document.createElement("li");
   li.className = item.bought ? "shopping-item is-bought" : "shopping-item";
@@ -132,18 +166,26 @@ function createItemElement(item) {
   nameSpan.className = "shopping-item__name";
   nameSpan.textContent = item.name;
 
-  label.append(checkbox, nameSpan);
+  const categoryIndex = CATEGORIES.findIndex(([title]) => title === item.category);
+  const byName = NAME_ICONS.find(([word]) => item.name.toLowerCase().includes(word));
+  const icon = document.createElement("span");
+  icon.className = "shopping-item__icon";
+  icon.setAttribute("aria-hidden", "true");
+  icon.textContent = byName ? byName[1] : CATEGORIES[categoryIndex]?.[1] ?? "🛒";
+
+  label.append(checkbox, icon, nameSpan);
 
   const badge = document.createElement("span");
-  badge.className = "shopping-item__badge";
+  badge.className = `shopping-item__badge badge--${categoryIndex}`;
   badge.textContent = item.category;
 
   const deleteBtn = document.createElement("button");
   deleteBtn.type = "button";
   deleteBtn.className = "shopping-item__delete";
-  deleteBtn.textContent = "Удалить";
+  deleteBtn.innerHTML = TRASH_ICON;
+  deleteBtn.setAttribute("aria-label", `Удалить «${item.name}»`);
   deleteBtn.addEventListener("click", () => {
-    deleteItem(item.id);
+    askDelete(item);
   });
 
   li.append(label, badge, deleteBtn);
